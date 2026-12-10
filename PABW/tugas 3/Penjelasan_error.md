@@ -1,20 +1,75 @@
-# Tugas Pertemuan 3
+# Penjelasan Error — Aplikasi Pendaftaran Siswa
 
-## Materi
+Dokumen ini menjelaskan masalah pada kode awal tugas serta perbaikan yang diterapkan pada aplikasi di folder ini.
 
-Menangani error pada aplikasi pendaftaran siswa dengan PHP dan MySQL.
+## 1. Kesalahan penulisan variabel sekolah
 
-## Berkas
+**Kode awal:**
 
-- `Form-daftar.php`: form pendaftaran siswa baru.
-- `proses-pendaftaran-2.php`: memvalidasi dan menyimpan data menggunakan prepared statement.
-- `koneksi.php`: koneksi ke database.
-- `calon_siswa.sql`: script database dan tabel `calon_siswa`.
-- `index.php`: halaman status pendaftaran.
+```php
+sekolah = $_POST['sekolah_asal'];
+```
 
-## Konfigurasi
+**Penyebab:** Variabel PHP harus diawali tanda `$`. Tanpa tanda tersebut, baris ini menyebabkan error sintaks saat file diproses.
 
-1. Impor `calon_siswa.sql` melalui phpMyAdmin atau terminal MySQL.
-2. Sesuaikan koneksi pada `koneksi.php` jika konfigurasi MySQL berbeda.
-3. Jalankan proyek melalui Apache/XAMPP.
-4. Buka `Form-daftar.php`.
+**Pesan yang mungkin muncul:** `Parse error: syntax error` (detail pesannya dapat berbeda tergantung versi PHP).
+
+**Perbaikan:** Gunakan nama variabel yang diawali `$`, misalnya:
+
+```php
+$sekolahAsal = $_POST['sekolah_asal'] ?? '';
+```
+
+## 2. Data formulir mungkin tidak terkirim atau kosong
+
+**Penyebab:** Pada kode awal, data langsung dibaca dari `$_POST`. Jika kolom tidak diisi atau pilihan jenis kelamin tidak dipilih, PHP dapat menampilkan peringatan seperti `Undefined array key`.
+
+**Perbaikan:** Form menggunakan atribut `required`, dan proses PHP memeriksa kembali setiap nilai sebelum menyimpan data. Operator `??` mencegah peringatan ketika suatu key tidak tersedia.
+
+## 3. Database atau tabel belum tersedia
+
+**Pesan yang mungkin muncul:** `Unknown database 'pendaftaran_siswa'` atau `Table 'pendaftaran_siswa.calon_siswa' doesn't exist`.
+
+**Penyebab:** Database dan tabel belum dibuat sebelum formulir dikirim.
+
+**Perbaikan:** Jalankan atau impor `calon_siswa.sql` melalui phpMyAdmin. Script tersebut membuat database `pendaftaran_siswa` dan tabel `calon_siswa`.
+
+## 4. Username atau password database tidak sesuai
+
+**Pesan yang mungkin muncul:** `Access denied for user 'root'@'localhost'`.
+
+**Penyebab:** Nilai server, username, atau password pada `koneksi.php` tidak cocok dengan konfigurasi MySQL setempat.
+
+**Perbaikan:** Sesuaikan pengaturan koneksi di `koneksi.php`. Pada banyak instalasi XAMPP lokal, user default adalah `root` dengan password kosong, tetapi konfigurasi setiap komputer bisa berbeda.
+
+## 5. MySQL belum berjalan atau koneksi gagal
+
+**Gejala:** Aplikasi menampilkan pesan bahwa koneksi database gagal.
+
+**Penyebab:** Service MySQL belum berjalan, atau alamat dan port server tidak sesuai.
+
+**Perbaikan:** Jalankan MySQL dari XAMPP dan periksa kembali konfigurasi koneksi. Detail penyebab dicatat di error log server agar tidak menampilkan informasi internal database kepada pengunjung.
+
+## 6. Query SQL awal memasukkan input langsung
+
+**Masalah:** Nilai dari formulir digabung langsung ke dalam string SQL. Ini bukan selalu menghasilkan pesan error, tetapi dapat membuat query gagal saat input mengandung tanda kutip dan membuka risiko SQL injection.
+
+**Perbaikan:** Aplikasi menggunakan prepared statement (`mysqli_prepare` dan `mysqli_stmt_bind_param`) agar input dikirim sebagai data, bukan sebagai bagian dari perintah SQL.
+
+## 7. Tujuan redirect harus tersedia
+
+**Masalah:** Kode awal mengarahkan pengguna ke `index.php`, tetapi halaman tersebut harus tersedia pada folder aplikasi agar redirect tidak berakhir pada halaman 404.
+
+**Perbaikan:** Folder ini menyediakan `index.php` untuk menampilkan status berhasil, gagal, atau data belum lengkap.
+
+## Catatan
+
+Penulisan `VALUE` tunggal pada query `INSERT` MySQL dapat diterima sebagai sinonim `VALUES`, jadi itu bukan penyebab utama error pada kode awal. Bentuk `VALUES` tetap digunakan di kode aplikasi agar lebih umum dan mudah dikenali.
+
+## Cara Memeriksa
+
+1. Pastikan Apache dan MySQL berjalan.
+2. Impor `calon_siswa.sql` melalui phpMyAdmin.
+3. Sesuaikan konfigurasi pada `koneksi.php`.
+4. Buka `Form-daftar.php`, isi semua kolom, lalu kirim formulir.
+5. Jika terjadi kegagalan, periksa error log PHP/MySQL untuk detailnya.
