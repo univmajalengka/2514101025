@@ -1,6 +1,6 @@
 # Penjelasan Error — Aplikasi Pendaftaran Siswa
 
-Dokumen ini menjelaskan masalah pada kode awal tugas serta perbaikan yang diterapkan pada aplikasi di folder ini.
+Dokumen ini mencatat masalah pada kode awal tugas, perbaikan yang diterapkan, dan hasil pemeriksaan yang benar-benar dilakukan. Pesan terkait database di bawah merupakan kemungkinan error jika konfigurasi lokal belum benar, bukan klaim bahwa semuanya sudah terjadi pada komputer ini.
 
 ## 1. Kesalahan penulisan variabel sekolah
 
@@ -12,9 +12,9 @@ sekolah = $_POST['sekolah_asal'];
 
 **Penyebab:** Variabel PHP harus diawali tanda `$`. Tanpa tanda tersebut, baris ini menyebabkan error sintaks saat file diproses.
 
-**Pesan yang mungkin muncul:** `Parse error: syntax error` (detail pesannya dapat berbeda tergantung versi PHP).
+**Hasil pemeriksaan:** Pada PHP 8.5.12, contoh kode tersebut menghasilkan `Parse error: syntax error, unexpected token "="`. Pesan dan nomor baris dapat berbeda tergantung versi PHP dan letak kode.
 
-**Perbaikan:** Gunakan nama variabel yang diawali `$`, misalnya:
+**Perbaikan pada aplikasi:** Gunakan nama variabel yang diawali `$`, misalnya:
 
 ```php
 $sekolahAsal = $_POST['sekolah_asal'] ?? '';
@@ -62,6 +62,18 @@ $sekolahAsal = $_POST['sekolah_asal'] ?? '';
 
 **Perbaikan:** Folder ini menyediakan `index.php` untuk menampilkan status berhasil, gagal, atau data belum lengkap.
 
+## 8. Nama file proses harus sama dengan tujuan formulir
+
+**Masalah:** Tujuan formulir adalah `proses-pendaftaran-2.php`, tetapi file proses sempat bernama `proses-pendaftaran.php`. Ketidaksesuaian ini menyebabkan halaman tidak ditemukan saat formulir dikirim.
+
+**Perbaikan:** File proses sekarang bernama `proses-pendaftaran-2.php`, sama dengan tujuan pada `Form-daftar.php` dan nama yang diminta panduan.
+
+## 9. Kegagalan query harus ditangani sebagai exception
+
+**Masalah:** Koneksi mengaktifkan mode laporan MySQLi yang melempar `mysqli_sql_exception` saat operasi database gagal. Jika exception tidak ditangani, proses dapat berhenti sebelum menampilkan status gagal.
+
+**Perbaikan:** Operasi prepare, bind, dan execute pada `proses-pendaftaran-2.php` sekarang menangani `mysqli_sql_exception`, mencatat detail ke error log, lalu mengarahkan pengguna ke status gagal.
+
 ## Catatan
 
 Penulisan `VALUE` tunggal pada query `INSERT` MySQL dapat diterima sebagai sinonim `VALUES`, jadi itu bukan penyebab utama error pada kode awal. Bentuk `VALUES` tetap digunakan di kode aplikasi agar lebih umum dan mudah dikenali.
@@ -72,4 +84,12 @@ Penulisan `VALUE` tunggal pada query `INSERT` MySQL dapat diterima sebagai sinon
 2. Impor `calon_siswa.sql` melalui phpMyAdmin.
 3. Sesuaikan konfigurasi pada `koneksi.php`.
 4. Buka `Form-daftar.php`, isi semua kolom, lalu kirim formulir.
-5. Jika terjadi kegagalan, periksa error log PHP/MySQL untuk detailnya.
+5. Pastikan browser menampilkan status berhasil dan data muncul di tabel `calon_siswa`.
+6. Untuk memeriksa validasi, kirim formulir tanpa mengisi kolom; form seharusnya meminta kolom dilengkapi.
+7. Jika terjadi kegagalan koneksi atau penyimpanan, periksa error log PHP/MySQL untuk detailnya.
+
+## Status Pengujian
+
+- Contoh kesalahan variabel tanpa `$` diuji dengan PHP 8.5.12 dan menghasilkan parse error seperti yang dicatat di atas.
+- Pemeriksaan sintaks file PHP dilakukan terpisah.
+- Pengujian kirim data sampai tersimpan di MySQL perlu dilakukan di XAMPP/phpMyAdmin lokal setelah database diimpor; hasil pengujian database lokal belum diklaim di dokumen ini.

@@ -28,30 +28,38 @@ $sql = 'INSERT INTO calon_siswa
         (nama, alamat, jenis_kelamin, agama, sekolah_asal)
         VALUES (?, ?, ?, ?, ?)';
 
-$query = mysqli_prepare($db, $sql);
+$query = null;
 
-if (!$query) {
-    error_log('Gagal menyiapkan query: ' . mysqli_error($db));
+try {
+    $query = mysqli_prepare($db, $sql);
+    mysqli_stmt_bind_param(
+        $query,
+        'sssss',
+        $nama,
+        $alamat,
+        $jenisKelamin,
+        $agama,
+        $sekolahAsal
+    );
+    $saved = mysqli_stmt_execute($query);
+} catch (mysqli_sql_exception $error) {
+    error_log('Gagal menyimpan data: ' . $error->getMessage());
+    if ($query instanceof mysqli_stmt) {
+        mysqli_stmt_close($query);
+    }
+    mysqli_close($db);
     header('Location: index.php?status=gagal');
     exit;
 }
 
-mysqli_stmt_bind_param(
-    $query,
-    'sssss',
-    $nama,
-    $alamat,
-    $jenisKelamin,
-    $agama,
-    $sekolahAsal
-);
-
-if (mysqli_stmt_execute($query)) {
+if ($saved) {
     header('Location: index.php?status=sukses');
 } else {
     error_log('Gagal menyimpan data: ' . mysqli_stmt_error($query));
     header('Location: index.php?status=gagal');
 }
 
-mysqli_stmt_close($query);
+if ($query instanceof mysqli_stmt) {
+    mysqli_stmt_close($query);
+}
 mysqli_close($db);
