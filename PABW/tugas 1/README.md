@@ -1,67 +1,49 @@
-# 🌋 Website Wisata Gunung Bromo
+# Website Wisata Gunung Bromo
 
-> 🏞️ Jelajahi pesona alam Bromo—dari lautan pasir hingga hangatnya matahari terbit.
+Pengembangan project Tugas 1 menjadi aplikasi pemesanan wisata dengan PHP Native dan MariaDB. Redesign mengikuti [DESIGN.md](./DESIGN.md): palet bumi forest/sand/clay, Barlow Condensed dan DM Sans, layout editorial, serta navigasi mobile. Beranda tetap memakai foto lokal, slideshow, galeri, peta, video, dan konten wisata yang sudah ada.
 
-Website informatif untuk memperkenalkan keindahan Gunung Bromo, destinasi wisata di sekitarnya, serta informasi yang membantu pengunjung merencanakan perjalanan.
+## Fitur
 
-## 🧭 Tentang Proyek
+- Informasi dan paket wisata yang dibaca dari tabel `paket_wisata`.
+- Form pemesanan dengan kalkulasi harga langsung di browser dan validasi ulang di PHP.
+- Daftar pesanan, edit, dan hapus dengan konfirmasi.
+- Prepared statements, escaping HTML, dan perlindungan CSRF pada form perubahan data.
 
-Proyek pembelajaran web ini dibuat menggunakan **HTML, CSS, dan JavaScript**. Halaman dirancang responsif dengan tema warna yang terinspirasi dari lanskap Bromo: batu vulkanik, pasir, dan cahaya matahari terbit. 🌅
+Tarif layanan: penginapan Rp1.000.000, transportasi Rp1.200.000, dan makanan Rp500.000. Harga paket adalah jumlah tarif layanan yang dipilih; tagihan = harga paket × hari × peserta.
 
-## 🏔️ Isi Website
+## Menjalankan dengan XAMPP
 
-- 🏠 **Home** — Pengenalan Bromo dengan slideshow lima foto.
-- 📖 **Tentang** — Informasi mengenai alam dan budaya kawasan Bromo.
-- 🧭 **Destinasi** — Penanjakan, lautan pasir, dan kawah.
-- ℹ️ **Informasi** — Fakta dan saran persiapan perjalanan.
-- 🗺️ **Peta** — Peta sematan lokasi Gunung Bromo dan tautan untuk membukanya di Google Maps.
-- 🎟️ **Paket Wisata** — Pengingat untuk memeriksa tarif dan ketentuan tiket terbaru melalui kanal resmi TNBTS.
-- 📸 **Galeri** — Foto yang dapat dibuka dalam tampilan lebih besar.
-- 🎬 **Video** — Video wisata dari YouTube.
-- 🌐 **Media Sosial** — Tautan pencarian konten Bromo di Instagram, Facebook, dan YouTube; tautan tersebut bukan akun resmi Bromo.
+1. Salin folder `tugas 1` ke `C:\xampp\htdocs\wisata-bromo` (atau gunakan folder project ini langsung di dalam `htdocs`).
+2. Jalankan modul **Apache** dan **MySQL** melalui XAMPP Control Panel.
+3. Buka `http://localhost/phpmyadmin`, pilih **Import**, lalu impor `database.sql`. SQL tersebut membuat database `wisata_bromo`, kedua tabel, relasi, dan tiga paket awal.
+4. Periksa `config/database.php`. Default XAMPP adalah host `localhost`, user `root`, dan password kosong. Sesuaikan jika kredensial MySQL lokal berbeda.
+5. Buka `http://localhost/wisata-bromo/` (sesuaikan segmen URL dengan nama folder di `htdocs`).
 
-## ✨ Fitur
+Jangan membuka halaman PHP langsung sebagai file lokal (`file://`); jalankan melalui Apache agar PHP dan database berfungsi. Peta, YouTube, dan tautan media sosial memerlukan koneksi internet.
 
-- 🧭 Navigasi ke bagian halaman dengan penanda bagian yang sedang aktif.
-- 🔄 Slideshow Home berganti otomatis setiap 7,5 detik, dilengkapi kontrol jeda/lanjutkan.
-- ♿ Slideshow berhenti saat tab browser tidak aktif dan menghormati preferensi reduced motion.
-- 🎞️ Animasi elemen saat digulir dan tombol kembali ke atas.
-- 🔍 Galeri foto dengan dukungan keyboard dan tampilan lightbox.
-- 📱 Layout responsif untuk desktop, tablet, dan ponsel.
+## Halaman aplikasi
 
-## 🛠️ Teknologi
+- `index.php` — beranda lama dan paket wisata.
+- `pemesanan.php` — form pemesanan.
+- `daftar_pesanan.php` — data pesanan dari MariaDB.
+- `edit_pesanan.php` — form edit.
+- `hapus_pemesanan.php` — konfirmasi dan penghapusan.
 
-| Teknologi | Peran |
-|---|---|
-| 🧱 **HTML5** | Struktur dan konten halaman |
-| 🎨 **CSS3** | Tema, layout, animasi, dan responsivitas |
-| ⚙️ **JavaScript** | Slideshow, navigasi aktif, animasi gulir, dan lightbox |
-
-## 🚀 Menjalankan Website
-
-1. 📂 Buka folder proyek.
-2. 🌐 Buka `index.html` di browser.
-3. 📶 Pastikan terhubung ke internet untuk melihat peta sematan dan video.
-
-Foto halaman disimpan secara lokal di folder `images/`.
-
-## 📁 Struktur Folder
+## Struktur
 
 ```text
-tugas pertemuan 3/
-├── index.html
-├── css/
-│   ├── style.css          # Tema dasar, navigasi, hero, dan pengenalan
-│   ├── sections.css       # Bagian tiket, galeri, peta, video, dan footer
-│   ├── interactions.css   # Gaya animasi, tombol, dan lightbox
-│   └── responsive.css     # Layout tablet dan ponsel
-├── js/
-│   └── script.js          # Perilaku interaktif halaman
-├── images/
-│   ├── bromo-1.jpg
-│   ├── bromo-2.jpg
-│   ├── bromo-3.jpg
-│   ├── bromo-4.jpg
-│   └── bromo-5.jpg
-└── README.md
+tugas 1/
+├── config/database.php
+├── css/                  # Gaya project lama, komponen aplikasi, dan redesign.css
+├── database.sql
+├── images/               # Foto Bromo project lama
+├── includes/             # Fungsi, header, footer, dan form bersama
+├── js/                   # Interaksi lama dan kalkulator harga
+├── index.php
+├── pemesanan.php
+├── simpan_pemesanan.php
+├── daftar_pesanan.php
+├── edit_pesanan.php
+├── update_pesanan.php
+└── hapus_pemesanan.php
 ```

@@ -1,3 +1,11 @@
+<?php
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/includes/functions.php';
+
+$packages = $pdo->query('SELECT id_paket, nama_paket, deskripsi FROM paket_wisata ORDER BY id_paket')
+    ->fetchAll();
+$packageImages = ['images/bromo-2.jpg', 'images/bromo-3.jpg', 'images/bromo-4.jpg'];
+?>
 <!DOCTYPE html>
 <html lang="id">
 
@@ -5,35 +13,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Jelajahi keindahan Gunung Bromo, mulai dari matahari terbit, lautan pasir, kawah, hingga informasi tiket wisata.">
-    <meta name="theme-color" content="#302923">
+    <meta name="description" content="Jelajahi Gunung Bromo: matahari terbit, lautan pasir, kawah, dan paket perjalanan yang dapat disesuaikan.">
+    <meta name="theme-color" content="#263B32">
 
     <title>Wisata Gunung Bromo | Pesona Alam Indonesia</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/sections.css">
     <link rel="stylesheet" href="css/interactions.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/redesign.css">
 </head>
 
-<body>
+<body class="home-page">
 
-    <!-- NAVBAR -->
-    <header>
+    <header class="site-header">
         <a class="site-brand" href="#home" aria-label="Wisata Gunung Bromo, kembali ke beranda">
-            <span class="brand-mark" aria-hidden="true">B</span>
-            <span class="brand-name">Bromo<span class="brand-accent">.</span><small>JAWA TIMUR</small></span>
+            <span class="brand-name">BROMO<span class="brand-accent">.</span><small>THE CALL OF ADVENTURE</small></span>
         </a>
-        <nav aria-label="Navigasi utama">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+            <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+            <span class="menu-toggle-label">Menu</span>
+        </button>
+        <nav class="site-nav" id="primary-navigation" aria-label="Navigasi utama">
             <a href="#home">Home</a>
             <a href="#tentang">Tentang</a>
-            <a href="#destinasi">Destinasi</a>
-            <a href="#informasi">Informasi</a>
-            <a href="#peta">Peta</a>
             <a href="#paket">Paket Wisata</a>
-            <a href="#galeri">Galeri</a>
-            <a href="#video">Video</a>
-            <a href="#kontak">Media Sosial</a>
+            <a href="daftar_pesanan.php">Daftar Pesanan</a>
+            <a class="nav-cta" href="#paket">Jelajahi Paket <span aria-hidden="true">↗</span></a>
         </nav>
     </header>
 
@@ -41,38 +52,47 @@
     <!-- HERO -->
     <section id="home">
         <div class="hero-slides" aria-hidden="true">
-            <img class="hero-slide is-active" src="images/bromo-1.jpg" alt="">
-            <img class="hero-slide" src="images/bromo-2.jpg" alt="">
+            <img class="hero-slide is-active" src="images/bromo-2.jpg" alt="">
+            <img class="hero-slide" src="images/bromo-1.jpg" alt="">
             <img class="hero-slide" src="images/bromo-3.jpg" alt="">
             <img class="hero-slide" src="images/bromo-4.jpg" alt="">
             <img class="hero-slide" src="images/bromo-5.jpg" alt="">
         </div>
 
         <div class="hero-content">
-            <p class="hero-label">PESONA ALAM JAWA TIMUR</p>
-
-            <h1>Menjelajahi Keindahan Gunung Bromo</h1>
+            <p class="hero-label">BROMO · JAWA TIMUR</p>
+            <h1>Menyapa fajar.<br><span>Menjelajah Bromo.</span></h1>
 
             <p>
-                Saksikan matahari terbit, hamparan lautan pasir,
-                dan panorama pegunungan yang menghadirkan
-                pengalaman wisata alam tak terlupakan.
+                Langit yang terbuka, lautan pasir, dan lanskap vulkanik
+                menanti untuk dijelajahi.
             </p>
 
-            <a href="#destinasi">Jelajahi Bromo</a>
+            <div class="hero-actions">
+                <a class="button button-clay" href="#paket">Jelajahi Paket <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="#tentang">Kenali Bromo <span aria-hidden="true">↓</span></a>
+            </div>
         </div>
 
         <button class="hero-toggle" type="button" aria-label="Jeda pergantian foto" title="Jeda pergantian foto">
-            <span aria-hidden="true">Ⅱ</span>
+            <span aria-hidden="true">Ⅱ</span><span class="hero-toggle-label">Jeda slideshow</span>
         </button>
+        <p class="hero-caption">Kawasan Taman Nasional Bromo Tengger Semeru</p>
     </section>
 
 
     <!-- TENTANG BROMO -->
     <section id="tentang">
-        <h2>Tentang Gunung Bromo</h2>
+        <div class="section-heading">
+            <p class="eyebrow">01 / Sebuah lanskap yang hidup</p>
+            <h2>Tentang Gunung Bromo</h2>
+        </div>
 
         <div class="about-container">
+            <div class="about-aside">
+                <span class="about-mark" aria-hidden="true">Bromo.</span>
+                <p>Gunung berapi aktif<br>Jawa Timur, Indonesia</p>
+            </div>
             <div class="about-text">
                 <p>
                     Gunung Bromo merupakan gunung berapi aktif yang
@@ -106,7 +126,10 @@
 
     <!-- DESTINASI -->
     <section id="destinasi">
-        <h2>Destinasi & Kegiatan</h2>
+        <div class="section-heading">
+            <p class="eyebrow">02 / Pengalaman di alam terbuka</p>
+            <h2>Jejakkan langkah<br>di bentang Bromo.</h2>
+        </div>
 
         <p class="section-description">
             Temukan berbagai tempat menarik yang bisa kamu kunjungi
@@ -164,12 +187,16 @@
 
     <!-- INFORMASI BROMO -->
     <section id="informasi">
-        <h2>Kenali Gunung Bromo</h2>
-
-        <p class="section-description">
-            Beberapa informasi menarik sebelum kamu merencanakan
-            perjalanan ke Bromo.
-        </p>
+        <div class="section-heading section-heading-split">
+            <div>
+                <p class="eyebrow">03 / Sebelum berangkat</p>
+                <h2>Kenali kawasan<br>yang akan dijelajahi.</h2>
+            </div>
+            <p class="section-description">
+                Beberapa informasi menarik sebelum kamu merencanakan
+                perjalanan ke Bromo.
+            </p>
+        </div>
 
         <div class="info-container">
 
@@ -208,14 +235,17 @@
         </div>
 
         <p class="info-note">
-            Catatan: kondisi cuaca, akses, tarif, dan aturan kunjungan
+            <strong>Catatan:</strong> kondisi cuaca, akses, tarif, dan aturan kunjungan
             dapat berubah. Periksa pengumuman resmi sebelum bepergian.
         </p>
     </section>
 
     <!-- PETA LOKASI -->
     <section id="peta">
-        <h2>Lokasi Gunung Bromo</h2>
+        <div class="section-heading">
+            <p class="eyebrow">04 / Temukan jalannya</p>
+            <h2>Lokasi Gunung Bromo</h2>
+        </div>
 
         <p class="section-description">
             Lihat lokasi kawasan Gunung Bromo di peta dan
@@ -242,78 +272,43 @@
     </section>
 
 
-    <!-- PAKET TIKET -->
+    <!-- PAKET WISATA -->
     <section id="paket">
-        <h2>Informasi Tiket Wisata</h2>
-
-        <p class="section-description">
-            Kenali pilihan tiket dan lakukan pemesanan melalui
-            kanal resmi sebelum berkunjung.
-        </p>
-
-        <div class="package-container">
-
-            <div class="package-card">
-                <h3>Tiket Hari Kerja</h3>
-
-                <p class="price">Cek tarif terbaru</p>
-
-                <p>
-                    Tarif kunjungan hari kerja dapat berubah.
-                    Pastikan harga dan ketentuan terbaru sebelum
-                    melakukan pemesanan.
-                </p>
-
-                <ul>
-                    <li>Untuk kunjungan hari kerja</li>
-                    <li>Periksa ketentuan tiket</li>
-                    <li>Pastikan tarif terbaru</li>
-                </ul>
+        <div class="section-heading section-heading-split">
+            <div>
+                <p class="eyebrow">05 / Rencanakan petualangan</p>
+                <h2>Pilih cara<br>menjelajah Bromo.</h2>
             </div>
-
-            <div class="package-card">
-                <h3>Tiket Hari Libur</h3>
-
-                <p class="price">Cek tarif terbaru</p>
-
-                <p>
-                    Tarif kunjungan hari libur dapat berubah.
-                    Periksa harga dan ketentuan terbaru melalui
-                    kanal resmi.
-                </p>
-
-                <ul>
-                    <li>Untuk kunjungan hari libur</li>
-                    <li>Periksa ketentuan tiket</li>
-                    <li>Pastikan tarif terbaru</li>
-                </ul>
-            </div>
-
-            <div class="package-card">
-                <h3>Booking Online</h3>
-
-                <p class="price">Resmi TNBTS</p>
-
-                <p>
-                    Gunakan kanal resmi untuk mencari informasi
-                    pemesanan, tanggal kunjungan, dan ketentuan
-                    masuk kawasan wisata.
-                </p>
-
-                <ul>
-                    <li>Pemesanan secara online</li>
-                    <li>Informasi resmi kawasan</li>
-                    <li>Periksa jadwal kunjungan</li>
-                </ul>
-            </div>
-
+            <p class="section-description">
+                Biaya perjalanan dihitung dari layanan yang dipilih, jumlah hari,
+                dan peserta. Tidak ada harga paket tetap yang dibuat-buat.
+            </p>
         </div>
 
-        <div class="ticket-button">
+        <div class="package-container editorial-packages">
+            <?php foreach ($packages as $index => $package): ?>
+                <article class="package-card<?= $index === 0 ? ' package-featured' : '' ?>">
+                    <img class="package-image"
+                         src="<?= e($packageImages[$index % count($packageImages)]) ?>"
+                         alt="Pemandangan Gunung Bromo untuk paket <?= e($package['nama_paket']) ?>">
+                    <div class="package-copy">
+                        <p class="eyebrow">Paket <?= sprintf('%02d', $index + 1) ?></p>
+                        <h3><?= e($package['nama_paket']) ?></h3>
+                        <p><?= e($package['deskripsi']) ?></p>
+                        <p class="package-price-note">Biaya menyesuaikan layanan pilihan</p>
+                        <a class="package-book-button" href="pemesanan.php?id=<?= (int) $package['id_paket'] ?>">
+                            Pesan Paket <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+
+        <div class="official-link">
             <a href="https://bromotenggersemeru.id/"
                target="_blank"
                rel="noopener noreferrer">
-                Kunjungi Situs Resmi TNBTS
+                Periksa informasi resmi TNBTS <span aria-hidden="true">↗</span>
             </a>
         </div>
     </section>
@@ -321,7 +316,10 @@
 
     <!-- GALERI -->
     <section id="galeri">
-        <h2>Galeri Gunung Bromo</h2>
+        <div class="section-heading">
+            <p class="eyebrow">06 / Dalam bingkai perjalanan</p>
+            <h2>Potongan dari Bromo.</h2>
+        </div>
 
         <p class="section-description">
             Sekilas keindahan alam Bromo yang membuat banyak
@@ -349,7 +347,10 @@
 
     <!-- VIDEO -->
     <section id="video">
-        <h2>Video Wisata Gunung Bromo</h2>
+        <div class="section-heading">
+            <p class="eyebrow">07 / Lihat lebih dekat</p>
+            <h2>Bromo dalam gerak.</h2>
+        </div>
 
         <p class="video-description">
             Saksikan keindahan Gunung Bromo dan kawasan
@@ -368,10 +369,21 @@
         </div>
     </section>
 
+    <section class="closing-cta" aria-labelledby="closing-title">
+        <div>
+            <p class="eyebrow">08 / Perjalanan dimulai dari sini</p>
+            <h2 id="closing-title">Panggilan Bromo<br>menunggumu.</h2>
+        </div>
+        <a class="button button-light" href="#paket">Temukan paket <span aria-hidden="true">↗</span></a>
+    </section>
+
 
     <!-- MEDIA SOSIAL -->
     <section id="kontak">
-        <h2>Temukan Bromo di Media Sosial</h2>
+        <div class="section-heading">
+            <p class="eyebrow">09 / Tetap terhubung</p>
+            <h2>Temukan Bromo di Media Sosial</h2>
+        </div>
 
         <p class="section-description">
             Jelajahi foto, komunitas, dan video tentang
@@ -423,30 +435,28 @@
     <!-- FOOTER -->
     <footer>
         <div class="footer-content">
-            <h3>Pesona Gunung Bromo</h3>
-
-            <p>
-                Mengenal keindahan alam, menjaga lingkungan,
-                dan menghargai budaya Indonesia.
-            </p>
-
-            <div class="footer-links">
-                <a href="#home">Home</a>
-                <a href="#tentang">Tentang</a>
-                <a href="#destinasi">Destinasi</a>
-                <a href="#peta">Peta</a>
-                <a href="#paket">Tiket Wisata</a>
+            <div class="footer-topline">
+                <a class="footer-brand" href="#home">BROMO<span>.</span></a>
+                <p>Alam, budaya, dan perjalanan di kawasan Bromo.</p>
             </div>
-
-            <p class="copyright">
-                &copy; 2026 Wisata Gunung Bromo.
-                Dibuat untuk proyek pembelajaran web.
-            </p>
+            <div class="footer-bottom">
+                <nav class="footer-links" aria-label="Navigasi footer">
+                    <a href="#tentang">Tentang</a>
+                    <a href="#destinasi">Pengalaman</a>
+                    <a href="#paket">Paket Wisata</a>
+                    <a href="daftar_pesanan.php">Daftar Pesanan</a>
+                    <a href="https://bromotenggersemeru.id/" target="_blank" rel="noopener noreferrer">Situs Resmi TNBTS ↗</a>
+                </nav>
+                <p class="copyright">
+                    &copy; 2026 Wisata Gunung Bromo. Dibuat untuk proyek pembelajaran web.
+                </p>
+            </div>
         </div>
     </footer>
 
 
     <script src="js/script.js"></script>
+    <script src="js/app.js"></script>
 
 </body>
 </html>
