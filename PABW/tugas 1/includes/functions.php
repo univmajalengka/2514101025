@@ -77,8 +77,7 @@ function validateOrder(array $input, PDO $pdo)
         $errors['nama_pemesan'] = 'Nama pemesan wajib diisi dan maksimal 100 karakter.';
     }
 
-    $phoneDigits = preg_replace('/\D+/', '', $phone);
-    if ($phone === '' || !preg_match('/^[0-9+\s().-]+$/', $phone) || strlen($phoneDigits) < 8 || strlen($phoneDigits) > 15) {
+    if ($phone === '' || !preg_match('/^[0-9]{8,15}$/', $phone)) {
         $errors['nomor_telepon'] = 'Nomor telepon wajib diisi dengan 8 sampai 15 digit.';
     }
 
@@ -179,8 +178,9 @@ function renderOrderForm(array $packages, array $order, array $errors, $action, 
                         </label>
                         <label class="field-group">
                             Nomor telepon
-                            <input id="form-phone" type="tel" name="nomor_telepon" maxlength="25" autocomplete="tel"
-                                   inputmode="tel" value="<?= e(formValue($order, 'nomor_telepon')) ?>" required
+                            <input id="form-phone" type="tel" name="nomor_telepon" minlength="8" maxlength="15"
+                                   autocomplete="tel" inputmode="numeric" pattern="[0-9]{8,15}"
+                                   value="<?= e(formValue($order, 'nomor_telepon')) ?>" required
                                    aria-invalid="<?= isset($errors['nomor_telepon']) ? 'true' : 'false' ?>"
                                    <?= isset($errors['nomor_telepon']) ? 'aria-describedby="error-phone"' : '' ?>>
                             <?php if (isset($errors['nomor_telepon'])): ?>

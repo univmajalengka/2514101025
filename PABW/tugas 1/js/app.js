@@ -37,6 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const serviceInputs = Array.from(form.querySelectorAll("[data-service-price]"));
+    const phoneInput = form.querySelector('[name="nomor_telepon"]');
     const daysInput = form.querySelector('[name="waktu_perjalanan"]');
     const participantsInput = form.querySelector('[name="jumlah_peserta"]');
     const packagePrice = document.getElementById("calculated-package-price");
@@ -74,6 +75,19 @@ document.addEventListener("DOMContentLoaded", function () {
     serviceInputs.forEach(function (input) {
         input.addEventListener("change", updatePrice);
     });
+    if (phoneInput) {
+        phoneInput.addEventListener("input", function () {
+            phoneInput.value = phoneInput.value.replace(/[^0-9]/g, "");
+        });
+        phoneInput.addEventListener("keydown", function (event) {
+            if (event.ctrlKey || event.metaKey || event.altKey) {
+                return;
+            }
+            if (event.key.length === 1 && !/[0-9]/.test(event.key)) {
+                event.preventDefault();
+            }
+        });
+    }
     daysInput.addEventListener("input", updatePrice);
     participantsInput.addEventListener("input", updatePrice);
     updatePrice();
