@@ -6,6 +6,7 @@ $pageTitle = 'Form Pemesanan';
 $packages = $pdo->query('SELECT id_paket, nama_paket, deskripsi FROM paket_wisata ORDER BY id_paket')
     ->fetchAll();
 $selectedPackageId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+$packageServiceBundles = packageServiceBundles();
 $order = [
     'id_paket' => $selectedPackageId && $selectedPackageId > 0 ? (string) $selectedPackageId : '',
     'nama_pemesan' => '',
@@ -16,6 +17,11 @@ $order = [
     'transportasi' => '0',
     'makanan' => '0',
 ];
+if (isset($packageServiceBundles[$selectedPackageId])) {
+    foreach (array_keys(servicePrices()) as $service) {
+        $order[$service] = in_array($service, $packageServiceBundles[$selectedPackageId], true) ? '1' : '0';
+    }
+}
 $errors = [];
 
 require __DIR__ . '/includes/header.php';

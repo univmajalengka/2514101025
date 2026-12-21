@@ -55,6 +55,31 @@ function servicePrices()
     ];
 }
 
+function packageServiceBundles()
+{
+    return [
+        1 => ['transportasi'],
+        2 => ['transportasi', 'makanan'],
+        3 => ['penginapan', 'transportasi', 'makanan'],
+    ];
+}
+
+function packagePrice($packageId)
+{
+    $bundles = packageServiceBundles();
+    if (!isset($bundles[$packageId])) {
+        throw new InvalidArgumentException('Paket wisata tidak memiliki rincian harga.');
+    }
+
+    $prices = servicePrices();
+    $total = 0;
+    foreach ($bundles[$packageId] as $service) {
+        $total += $prices[$service];
+    }
+
+    return $total;
+}
+
 function rupiah($amount)
 {
     return 'Rp' . number_format((int) $amount, 0, ',', '.');
@@ -195,7 +220,7 @@ function renderOrderForm(array $packages, array $order, array $errors, $action, 
                     <h2>Tentukan perjalananmu.</h2>
                     <div class="form-grid">
                         <label class="field-group">
-                            Paket wisata
+                            <span class="field-label">Paket wisata</span>
                             <select id="form-package" name="id_paket" required
                                     aria-invalid="<?= isset($errors['id_paket']) ? 'true' : 'false' ?>"
                                     <?= isset($errors['id_paket']) ? 'aria-describedby="error-package"' : '' ?>>
@@ -212,7 +237,7 @@ function renderOrderForm(array $packages, array $order, array $errors, $action, 
                             <?php endif; ?>
                         </label>
                         <label class="field-group">
-                            Waktu perjalanan <span class="field-unit">(hari)</span>
+                            <span class="field-label">Waktu perjalanan&nbsp;<span class="field-unit">(hari)</span></span>
                             <input id="form-days" type="number" name="waktu_perjalanan" min="1" step="1"
                                    value="<?= e(formValue($order, 'waktu_perjalanan')) ?>" required
                                    aria-invalid="<?= isset($errors['waktu_perjalanan']) ? 'true' : 'false' ?>"
@@ -222,7 +247,7 @@ function renderOrderForm(array $packages, array $order, array $errors, $action, 
                             <?php endif; ?>
                         </label>
                         <label class="field-group">
-                            Jumlah peserta <span class="field-unit">(orang)</span>
+                            <span class="field-label">Jumlah peserta&nbsp;<span class="field-unit">(orang)</span></span>
                             <input id="form-participants" type="number" name="jumlah_peserta" min="1" step="1"
                                    value="<?= e(formValue($order, 'jumlah_peserta')) ?>" required
                                    aria-invalid="<?= isset($errors['jumlah_peserta']) ? 'true' : 'false' ?>"

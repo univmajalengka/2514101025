@@ -5,6 +5,7 @@ require_once __DIR__ . '/includes/functions.php';
 $packages = $pdo->query('SELECT id_paket, nama_paket, deskripsi FROM paket_wisata ORDER BY id_paket')
     ->fetchAll();
 $packageImages = ['images/bromo-2.jpg', 'images/bromo-3.jpg', 'images/bromo-4.jpg'];
+$packageServiceBundles = packageServiceBundles();
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -26,7 +27,7 @@ $packageImages = ['images/bromo-2.jpg', 'images/bromo-3.jpg', 'images/bromo-4.jp
     <link rel="stylesheet" href="css/interactions.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/app.css">
-    <link rel="stylesheet" href="css/redesign.css">
+    <link rel="stylesheet" href="css/redesign.css?v=20261221-align">
 </head>
 
 <body class="home-page">
@@ -274,19 +275,23 @@ $packageImages = ['images/bromo-2.jpg', 'images/bromo-3.jpg', 'images/bromo-4.jp
 
     <!-- PAKET WISATA -->
     <section id="paket">
-        <div class="section-heading section-heading-split">
-            <div>
-                <p class="eyebrow">05 / Rencanakan petualangan</p>
-                <h2>Pilih cara<br>menjelajah Bromo.</h2>
-            </div>
-            <p class="section-description">
-                Biaya perjalanan dihitung dari layanan yang dipilih, jumlah hari,
-                dan peserta. Tidak ada harga paket tetap yang dibuat-buat.
-            </p>
+        <div class="section-heading">
+            <p class="eyebrow">05 / Rencanakan petualangan</p>
+            <h2>Pilih cara<br>menjelajah Bromo.</h2>
         </div>
+
+        <p class="section-description">
+            Harga per orang per hari sudah mencakup layanan yang tercantum.
+            Total akhir dihitung berdasarkan lama perjalanan dan jumlah peserta.
+        </p>
 
         <div class="package-container editorial-packages">
             <?php foreach ($packages as $index => $package): ?>
+                <?php
+                $packageId = (int) $package['id_paket'];
+                $packagePrice = packagePrice($packageId);
+                $includedServices = $packageServiceBundles[$packageId];
+                ?>
                 <article class="package-card<?= $index === 0 ? ' package-featured' : '' ?>">
                     <img class="package-image"
                          src="<?= e($packageImages[$index % count($packageImages)]) ?>"
@@ -295,8 +300,11 @@ $packageImages = ['images/bromo-2.jpg', 'images/bromo-3.jpg', 'images/bromo-4.jp
                         <p class="eyebrow">Paket <?= sprintf('%02d', $index + 1) ?></p>
                         <h3><?= e($package['nama_paket']) ?></h3>
                         <p><?= e($package['deskripsi']) ?></p>
-                        <p class="package-price-note">Biaya menyesuaikan layanan pilihan</p>
-                        <a class="package-book-button" href="pemesanan.php?id=<?= (int) $package['id_paket'] ?>">
+                        <p>Termasuk: <?= e(implode(' + ', array_map('ucfirst', $includedServices))) ?></p>
+                        <p class="package-price-note">
+                            Harga paket: <?= e(rupiah($packagePrice)) ?> <span>/ orang / hari</span>
+                        </p>
+                        <a class="package-book-button" href="pemesanan.php?id=<?= $packageId ?>">
                             Pesan Paket <span aria-hidden="true">↗</span>
                         </a>
                     </div>

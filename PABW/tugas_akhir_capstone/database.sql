@@ -1,9 +1,3 @@
-CREATE DATABASE IF NOT EXISTS wisata_bromo
-    CHARACTER SET utf8mb4
-    COLLATE utf8mb4_unicode_ci;
-
-USE wisata_bromo;
-
 CREATE TABLE IF NOT EXISTS paket_wisata (
     id_paket INT UNSIGNED NOT NULL AUTO_INCREMENT,
     nama_paket VARCHAR(120) NOT NULL,
