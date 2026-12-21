@@ -1,62 +1,76 @@
-# 🌋 Website Wisata Gunung Bromo
-
-> 🏞️ Jelajahi pesona alam Bromo—dari lautan pasir hingga hangatnya matahari terbit.
+# Tugas 1 — Website Wisata Gunung Bromo
 
 Website informatif untuk memperkenalkan keindahan Gunung Bromo, destinasi wisata di sekitarnya, serta informasi yang membantu pengunjung merencanakan perjalanan.
 
-## 🧭 Tentang Proyek
+## Identitas
 
-Proyek pembelajaran web ini dibuat menggunakan **HTML, CSS, dan JavaScript**. Halaman dirancang responsif dengan tema warna yang terinspirasi dari lanskap Bromo: batu vulkanik, pasir, dan cahaya matahari terbit. 🌅
+- **Nama:** Idham Al Hamasah
+- **NPM:** 2514101025
+- **Program Studi:** Informatika
+- **Mata Kuliah:** Pengembangan Aplikasi Berbasis Web
+- **Judul:** Website Wisata Gunung Bromo
 
-## 🏔️ Isi Website
+## Isi Website
 
-- 🏠 **Home** — Pengenalan Bromo dengan slideshow lima foto.
-- 📖 **Tentang** — Informasi mengenai alam dan budaya kawasan Bromo.
-- 🧭 **Destinasi** — Penanjakan, lautan pasir, dan kawah.
-- ℹ️ **Informasi** — Fakta dan saran persiapan perjalanan.
-- 🗺️ **Peta** — Peta sematan lokasi Gunung Bromo dan tautan untuk membukanya di Google Maps.
-- 🎟️ **Paket Wisata** — Pengingat untuk memeriksa tarif dan ketentuan tiket terbaru melalui kanal resmi TNBTS.
-- 📸 **Galeri** — Foto yang dapat dibuka dalam tampilan lebih besar.
-- 🎬 **Video** — Video wisata dari YouTube.
-- 🌐 **Media Sosial** — Tautan pencarian konten Bromo di Instagram, Facebook, dan YouTube; tautan tersebut bukan akun resmi Bromo.
+- **Beranda** — Pengenalan Bromo dengan slideshow lima foto.
+- **Tentang** — Informasi mengenai alam dan budaya kawasan Bromo.
+- **Destinasi** — Penanjakan, lautan pasir, dan kawah.
+- **Informasi** — Fakta lokasi, fenomena alam, budaya, dan persiapan perjalanan.
+- **Peta** — Peta sematan lokasi Gunung Bromo dan tautan ke Google Maps.
+- **Paket Wisata** — Pengingat untuk memeriksa tarif dan ketentuan terbaru melalui situs resmi TNBTS.
+- **Galeri** — Lima foto lokal yang dapat dibuka dalam tampilan lebih besar.
+- **Video** — Video wisata Gunung Bromo melalui YouTube.
+- **Media Sosial** — Tautan pencarian konten Bromo di Instagram, Facebook, dan YouTube.
 
-## ✨ Fitur
+Tautan media sosial pada proyek mengarah ke hasil pencarian publik, bukan akun resmi Gunung Bromo.
 
-- 🧭 Navigasi ke bagian halaman dengan penanda bagian yang sedang aktif.
-- 🔄 Slideshow Home berganti otomatis setiap 7,5 detik, dilengkapi kontrol jeda/lanjutkan.
-- ♿ Slideshow berhenti saat tab browser tidak aktif dan menghormati preferensi reduced motion.
-- 🎞️ Animasi elemen saat digulir dan tombol kembali ke atas.
-- 🔍 Galeri foto dengan dukungan keyboard dan tampilan lightbox.
-- 📱 Layout responsif untuk desktop, tablet, dan ponsel.
+## Fitur
 
-## 🛠️ Teknologi
+- Navigasi antarbagian dan penanda bagian yang sedang aktif.
+- Slideshow beranda dengan pergantian otomatis setiap 7,5 detik.
+- Tombol jeda dan lanjutkan slideshow.
+- Slideshow otomatis berhenti saat tab tidak aktif.
+- Slideshow menghormati preferensi `prefers-reduced-motion`.
+- Animasi elemen saat digulir.
+- Tombol kembali ke atas.
+- Galeri dengan dukungan keyboard dan tampilan lightbox.
+- Layout responsif untuk desktop, tablet, dan ponsel.
+
+## Teknologi
 
 | Teknologi | Peran |
 |---|---|
-| 🧱 **HTML5** | Struktur dan konten halaman |
-| 🎨 **CSS3** | Tema, layout, animasi, dan responsivitas |
-| ⚙️ **JavaScript** | Slideshow, navigasi aktif, animasi gulir, dan lightbox |
+| HTML5 | Struktur dan konten halaman |
+| CSS3 | Tema, layout, animasi, dan responsivitas |
+| JavaScript | Slideshow, navigasi aktif, animasi, dan lightbox |
 
-## 🚀 Menjalankan Website
+## Cara Menjalankan
 
-1. 📂 Buka folder proyek.
-2. 🌐 Buka `index.html` di browser.
-3. 📶 Pastikan terhubung ke internet untuk melihat peta sematan dan video.
+1. Buka folder `PABW/tugas 1/`.
+2. Buka file `index.html` menggunakan browser.
+3. Pastikan perangkat terhubung ke internet untuk memuat Google Maps dan video YouTube.
 
-Foto halaman disimpan secara lokal di folder `images/`.
+Opsional, jalankan dengan server lokal agar URL dan fitur browser dapat diuji secara konsisten:
 
-## 📁 Struktur Folder
+```powershell
+cd "PABW/tugas 1"
+python -m http.server 8000
+```
+
+Kemudian buka `http://localhost:8000/`.
+
+## Struktur Folder
 
 ```text
-tugas pertemuan 3/
+tugas 1/
 ├── index.html
 ├── css/
-│   ├── style.css          # Tema dasar, navigasi, hero, dan pengenalan
-│   ├── sections.css       # Bagian tiket, galeri, peta, video, dan footer
-│   ├── interactions.css   # Gaya animasi, tombol, dan lightbox
-│   └── responsive.css     # Layout tablet dan ponsel
+│   ├── style.css
+│   ├── sections.css
+│   ├── interactions.css
+│   └── responsive.css
 ├── js/
-│   └── script.js          # Perilaku interaktif halaman
+│   └── script.js
 ├── images/
 │   ├── bromo-1.jpg
 │   ├── bromo-2.jpg
@@ -65,3 +79,8 @@ tugas pertemuan 3/
 │   └── bromo-5.jpg
 └── README.md
 ```
+
+## Catatan
+
+- Kondisi cuaca, akses, tarif, dan aturan kunjungan dapat berubah.
+- Periksa pengumuman resmi Taman Nasional Bromo Tengger Semeru sebelum melakukan perjalanan.
